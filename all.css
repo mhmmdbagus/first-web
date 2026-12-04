@@ -1,0 +1,434 @@
+:root {
+    /* Palet Warna Jade Horizon */
+    --jade-mint: #B7E5BA;
+    --jade-soft: #5CA87C;
+    --jade-medium: #288760;
+    --jade-deep: #1A5140;
+    --bg-darkest: #081813;
+    --card-surface: rgba(16, 46, 36, 0.72);
+    --border-jade: rgba(183, 229, 186, 0.22);
+    --border-glow: rgba(183, 229, 186, 0.55);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    min-height: 100vh;
+    background-color: var(--bg-darkest);
+    background-image:
+        radial-gradient(circle at 50% 0%, var(--jade-medium) 0%, var(--jade-deep) 45%, var(--bg-darkest) 90%);
+    color: #ffffff;
+    font-family: 'Inter', sans-serif;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem 1.5rem;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* Pola grid halus terinspirasi dari gambar palet */
+.grid-overlay {
+    position: fixed;
+    inset: 0;
+    background-image:
+        linear-gradient(to right, rgba(183, 229, 186, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(183, 229, 186, 0.04) 1px, transparent 1px);
+    background-size: 48px 48px;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.ambient-glow {
+    position: fixed;
+    top: -12%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 75vw;
+    height: 50vh;
+    background: radial-gradient(ellipse at center, rgba(92, 168, 124, 0.32) 0%, transparent 70%);
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* Kontainer Utama */
+.container {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 920px;
+    background: linear-gradient(160deg, rgba(26, 81, 64, 0.65) 0%, rgba(10, 31, 24, 0.88) 100%);
+    border: 1px solid var(--border-jade);
+    border-radius: 28px;
+    padding: 3.2rem 2.5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    box-shadow:
+        0 28px 65px rgba(0, 0, 0, 0.65),
+        inset 0 1px 0 rgba(183, 229, 186, 0.25);
+    backdrop-filter: blur(16px);
+    transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.6s ease;
+}
+
+/* Efek saat halaman bertransisi keluar */
+.container.exiting {
+    transform: scale(0.95) translateY(-15px);
+    opacity: 0;
+}
+
+/* --- BAGIAN ATAS TENGAH (JUDUL) --- */
+.hero-header {
+    max-width: 640px;
+    margin-bottom: 2.2rem;
+}
+
+.hero-title {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: clamp(2.2rem, 4.5vw, 3.35rem);
+    font-weight: 700;
+    line-height: 1.15;
+    color: #ffffff;
+    text-shadow: 0 4px 24px rgba(183, 229, 186, 0.2);
+    margin-bottom: 0.9rem;
+}
+
+.hero-subtitle {
+    font-size: 0.96rem;
+    line-height: 1.6;
+    color: var(--jade-mint);
+    opacity: 0.88;
+}
+
+/* --- BAGIAN TENGAH (SLOT VIDEO) --- */
+.video-section {
+    width: 100%;
+    max-width: 660px;
+    margin-bottom: 2.4rem;
+}
+
+.video-frame {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: radial-gradient(circle at center, #143d30 0%, #071611 100%);
+    border: 1.5px solid var(--border-jade);
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow:
+        0 18px 40px rgba(0, 0, 0, 0.55),
+        0 0 30px rgba(40, 135, 96, 0.22);
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.video-frame:hover {
+    border-color: var(--border-glow);
+    box-shadow:
+        0 22px 45px rgba(0, 0, 0, 0.65),
+        0 0 40px rgba(92, 168, 124, 0.35);
+}
+
+.video-frame video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.video-placeholder {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    background: radial-gradient(circle at center, rgba(40, 135, 96, 0.25) 0%, rgba(7, 22, 17, 0.85) 85%);
+    transition: opacity 0.3s ease;
+}
+
+.video-placeholder.hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.play-btn {
+    position: relative;
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    background: rgba(26, 81, 64, 0.85);
+    border: 1.5px solid var(--jade-mint);
+    color: var(--jade-mint);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 0 25px rgba(183, 229, 186, 0.35);
+    transition: transform 0.25s ease, background 0.25s ease, color 0.25s ease;
+}
+
+.play-btn svg {
+    margin-left: 3px;
+}
+
+.play-btn:hover {
+    transform: scale(1.08);
+    background: var(--jade-medium);
+    color: #ffffff;
+}
+
+.play-pulse {
+    position: absolute;
+    inset: -6px;
+    border-radius: 50%;
+    border: 1px solid var(--jade-mint);
+    animation: pulseRing 2.2s infinite;
+}
+
+.video-caption {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
+    color: var(--jade-mint);
+    opacity: 0.85;
+}
+
+/* Kontrol Video Bawah */
+.video-controls {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 0.75rem 1.2rem;
+    background: linear-gradient(to top, rgba(6, 19, 15, 0.92), transparent);
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+}
+
+.ctrl-btn {
+    background: none;
+    border: none;
+    color: var(--jade-mint);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: color 0.2s ease;
+}
+
+.ctrl-btn:hover {
+    color: #ffffff;
+}
+
+.progress-bar {
+    flex: 1;
+    height: 4px;
+    background: rgba(183, 229, 186, 0.2);
+    border-radius: 999px;
+    cursor: pointer;
+    overflow: hidden;
+}
+
+.progress-fill {
+    width: 0%;
+    height: 100%;
+    background: var(--jade-mint);
+    border-radius: 999px;
+    transition: width 0.1s linear;
+}
+
+.time-display {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--jade-mint);
+}
+
+/* --- BAGIAN BAWAH: TOMBOL CONTINUE TO ENTER --- */
+.cta-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.65rem;
+}
+
+.continue-btn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.95rem 2.2rem;
+    border-radius: 999px;
+    background: linear-gradient(135deg, var(--jade-medium) 0%, var(--jade-deep) 100%);
+    border: 1.5px solid var(--jade-mint);
+    color: #ffffff;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.88rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    cursor: pointer;
+    overflow: hidden;
+    box-shadow:
+        0 8px 28px rgba(40, 135, 96, 0.45),
+        inset 0 1px 0 rgba(255, 255, 255, 0.35);
+    transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease, background 0.3s ease;
+}
+
+/* Efek kilau cahaya menyapu tombol */
+.btn-shine {
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 60%;
+    height: 100%;
+    background: linear-gradient(120deg,
+            transparent,
+            rgba(183, 229, 186, 0.45),
+            transparent);
+    transform: skewX(-25deg);
+    animation: shineSweep 3.5s infinite;
+}
+
+.continue-btn:hover {
+    transform: translateY(-3px) scale(1.03);
+    background: linear-gradient(135deg, var(--jade-soft) 0%, var(--jade-medium) 100%);
+    box-shadow:
+        0 12px 36px rgba(92, 168, 124, 0.65),
+        0 0 20px rgba(183, 229, 186, 0.4);
+}
+
+.continue-btn:active {
+    transform: scale(0.96);
+}
+
+.btn-arrows {
+    display: flex;
+    align-items: center;
+    color: var(--jade-mint);
+    transition: transform 0.3s ease;
+}
+
+.continue-btn:hover .btn-arrows {
+    transform: translateX(5px);
+    color: #ffffff;
+}
+
+/* Animasi saat tombol diklik */
+.continue-btn.clicked {
+    animation: btnBurst 0.55s forwards;
+}
+
+.cta-hint {
+    font-size: 0.75rem;
+    color: var(--jade-mint);
+    opacity: 0.7;
+    letter-spacing: 0.04em;
+}
+
+/* --- OVERLAY TRANSISI HALAMAN --- */
+.page-transition-overlay {
+    position: fixed;
+    inset: 0;
+    background: radial-gradient(circle at center, var(--jade-deep) 0%, #05110d 100%);
+    z-index: 999;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1.2rem;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.55s ease;
+}
+
+.page-transition-overlay.active {
+    opacity: 1;
+    pointer-events: all;
+}
+
+.loader-ring {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    border: 3px solid rgba(183, 229, 186, 0.2);
+    border-top-color: var(--jade-mint);
+    animation: spinLoader 0.8s linear infinite;
+}
+
+.transition-text {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.8rem;
+    letter-spacing: 0.2em;
+    color: var(--jade-mint);
+}
+
+/* Keyframes */
+@keyframes pulseRing {
+    0% {
+        transform: scale(0.95);
+        opacity: 0.8;
+    }
+
+    70% {
+        transform: scale(1.25);
+        opacity: 0;
+    }
+
+    100% {
+        transform: scale(1.25);
+        opacity: 0;
+    }
+}
+
+@keyframes shineSweep {
+
+    0%,
+    60% {
+        left: -100%;
+    }
+
+    100% {
+        left: 160%;
+    }
+}
+
+@keyframes btnBurst {
+    0% {
+        transform: scale(1);
+    }
+
+    40% {
+        transform: scale(0.92);
+        box-shadow: 0 0 0 0 rgba(183, 229, 186, 0.7);
+    }
+
+    100% {
+        transform: scale(1.08);
+        box-shadow: 0 0 0 28px rgba(183, 229, 186, 0);
+    }
+}
+
+@keyframes spinLoader {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Responsif Mobile */
+@media (max-width: 640px) {
+    .container {
+        padding: 2.2rem 1.35rem;
+        border-radius: 22px;
+    }
+
+    .continue-btn {
+        padding: 0.85rem 1.6rem;
+        font-size: 0.78rem;
+    }
+}

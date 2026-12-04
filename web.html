@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Welcome to my Website</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Playfair+Display:wght@700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="all.css" />
+</head>
+
+<body>
+    <img src="https://drive.google.com/file/d/1sReXq8oaM49oot_1EdbDI1Qs5mChZqvQ/view?usp=sharing" alt="Logo" class="logo" />
+    <!-- Efek cahaya atmosfer latar belakang -->
+    <div class="ambient-glow"></div>
+    <div class="grid-overlay"></div>
+
+    <!-- Overlay Animasi Transisi Halaman -->
+    <div class="page-transition-overlay" id="transition-overlay">
+        <div class="loader-ring"></div>
+        <span class="transition-text">ENTERING EXPERIENCE...</span>
+    </div>
+
+    <main class="container">
+        <!-- Bagian Atas Tengah: Judul Utama -->
+        <header class="hero-header">
+            <h1 class="hero-title">Welcome to my Website</h1>
+            <p class="hero-subtitle">
+                Building modern, reliable, and fast digital experiences with a focus on clean UI and solid engineering.
+            </p>
+        </header>
+
+        <!-- Bagian Tengah: Slot Video -->
+        <section class="video-section">
+            <div class="video-frame" id="video-frame">
+                <!-- Ganti atribut src dengan file video Anda, misal: src="intro.mp4" -->
+                <video id="intro-video" poster="" preload="metadata">
+                    <source src="" type="video/mp4" />
+                    Browser Anda tidak mendu    kung tag video.
+                </video>
+
+                <!-- Tampilan Placeholder & Tombol Play Custom -->
+                <div class="video-placeholder" id="video-placeholder">
+                    <button class="play-btn" id="play-btn" aria-label="Play Video">
+                        <span class="play-pulse"></span>
+                        <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor">
+                            <polygon points="6 4 20 12 6 20 6 4"></polygon>
+                        </svg>
+                    </button>
+                    <span class="video-caption">[ Watch Intro Video ]</span>
+                </div>
+
+                <!-- Bar Kontrol Video Minimalis -->
+                <div class="video-controls">
+                    <button class="ctrl-btn" id="mini-play-btn" title="Play/Pause">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                            <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                        </svg>
+                    </button>
+                    <div class="progress-bar" id="progress-bar">
+                        <div class="progress-fill" id="progress-fill"></div>
+                    </div>
+                    <span class="time-display" id="time-display">00:00</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Bagian Bawah: Tombol Navigasi dengan Animasi -->
+        <footer class="cta-section">
+            <button class="continue-btn" id="continue-btn">
+                <span class="btn-shine"></span>
+                <span class="btn-text">CONTINUE TO ENTER</span>
+                <span class="btn-arrows">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="13 17 18 12 13 7"></polyline>
+                        <polyline points="6 17 11 12 6 7"></polyline>
+                    </svg>
+                </span>
+            </button>
+            <span class="cta-hint">Click to transition</span>
+        </footer>
+    </main>
+
+    <script src="all.js"></script>
+</body>
+
+</html>
